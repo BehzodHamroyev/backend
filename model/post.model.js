@@ -8,6 +8,10 @@ const postScheme = new Schema({
     body: {
         type: String,
         required: true
+    },
+    picture: {
+        type: String,
+        required: false
     }
 });
 

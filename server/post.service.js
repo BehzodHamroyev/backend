@@ -1,4 +1,5 @@
-const postModel = require("../model/post.model");
+const fileService = require("./file.service");
+ const postModel = require("../model/post.model");
 
 class PostService {
   getAllPosts = async () => {
@@ -6,8 +7,9 @@ class PostService {
     return posts;
   };
 
-  createPost = async (body) => {
-    const newPost = await postModel.create(body);
+  createPost = async (body,picture) => {
+    const fileName=fileService.save(picture)
+    const newPost = await postModel.create({...body, picture: fileName});
     return newPost;
   };
 
