@@ -14,7 +14,7 @@ class FileService {
         fs.mkdirSync(staticDir, { recursive: true });
       }
       file.mv(filePath);
-      return filePath;
+      return fileName;
     } catch (error) {
       throw new Error("File not saved");
     }

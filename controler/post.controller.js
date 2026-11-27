@@ -3,6 +3,7 @@ const postService = require("../server/post.service");
 
 class PostController {
   async getAll(req, res) {
+    console.log("Request received at:", req.requestTime);
     try {
       const posts = await postService.getAllPosts();
       res.status(200).json(posts);

@@ -13,6 +13,6 @@ const postScheme = new Schema({
         type: String,
         required: false
     }
-});
+}, { timestamps: true });
 
 module.exports = model("Post", postScheme);

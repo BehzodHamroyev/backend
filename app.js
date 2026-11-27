@@ -4,11 +4,13 @@ const mongoose = require("mongoose");
 const postModel = require("./model/post.model");
 const postRoute = require("./router/post.route");
 const fileUpload=require("express-fileupload")
+const requestTime=require("./middlewares/request-time.js")
 
 require("dotenv").config();
 
 
 const app = express();
+app.use(requestTime);
 app.use(express.json());
 app.use(fileUpload({}))
 app.use(express.static("static"))
