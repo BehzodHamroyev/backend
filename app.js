@@ -3,19 +3,22 @@ const express = require("express");
 const mongoose = require("mongoose");
 const postModel = require("./model/post.model");
 const postRoute = require("./router/post.route");
+const authRoute = require("./router/auth.route"); 
 const fileUpload=require("express-fileupload")
 const requestTime=require("./middlewares/request-time.js")
+const cookieParser=require("cookie-parser")
 
 require("dotenv").config();
 
-
 const app = express();
 app.use(requestTime);
+app.use(cookieParser({}))
 app.use(express.json());
 app.use(fileUpload({}))
 app.use(express.static("static"))
 
-app.use("/api/",postRoute)
+app.use("/api/post",postRoute)
+app.use("/api/auth",authRoute)
 
 app.post("/post", async (req, res) => {
   const { title, body } = req.body;

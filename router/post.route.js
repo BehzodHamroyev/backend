@@ -1,5 +1,6 @@
 const express = require("express");
 const router = express.Router();
+
 const postController = require("../controler/post.controller");
 const logger=require("../middlewares/logger.js")
 
